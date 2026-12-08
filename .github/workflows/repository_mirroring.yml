@@ -5,16 +5,16 @@ on: push
 jobs:
     mirror:
         runs-on: ubuntu-latest
-        if: github.repository == 'vxv32/chocolatine-source'
+        if: github.repository == 'vxv32/chocolatine_source'
         steps:
             - name: Checkout
               uses: actions/checkout@v7
               with:
                 fetch-depth: 0
 
-            - name: Mirror to chocolatine-mirror
+            - name: Mirror to chocolatine_mirror
               uses: yesolutions/mirror-action@master
               with:
-                REMOTE: "git@github.com:vxv32/chocolatine-mirror.git"
+                REMOTE: "git@github.com:vxv32/chocolatine_mirror.git"
                 GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
                 GIT_SSH_NO_VERIFY_HOST: "true"
