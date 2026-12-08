@@ -10,7 +10,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: Display branch
-              run: echo "Branche : $GITHUB_REF_NAME"
+              run: echo '"Branche : $GITHUB_REF_NAME"'
 
             - name: Repository size
               run: du -skh --exclude=".git"
