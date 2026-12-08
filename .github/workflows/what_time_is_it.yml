@@ -1,0 +1,9 @@
+name: what_time_is_it
+run-name: I'm learning GitHub Actions
+on: [push]
+jobs:
+    what-time:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Display date
+              run: date
