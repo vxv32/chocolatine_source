@@ -1,0 +1,16 @@
+name: check-taille
+run-name: on check la taille du repo
+on: push
+
+jobs:
+    size:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Display branch
+              run: echo "Branche : $GITHUB_REF_NAME"
+
+            - name: Repository size
+              run: du -skh --exclude=".git"
