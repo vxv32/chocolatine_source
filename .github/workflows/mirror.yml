@@ -1,0 +1,29 @@
+name: repo mirroring
+
+on: push
+
+permissions:
+    contents: read
+
+jobs:
+    cli:
+        uses: ./.github/workflows/cli.yml
+    gui:
+        uses: ./.github/workflows/gui.yml
+
+    mirror:
+        needs: [cli, gui]
+        name: mirror
+        runs-on: ubuntu-26.04
+        if: github.repository == 'vxv32/chocolatine_source'
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Mirror to chocolatine_mirror
+              uses: yesolutions/mirror-action@v0.7.0
+              with:
+                REMOTE: "git@github.com:vxv32/chocolatine_mirror.git"
+                GIT_SSH_PRIVATE_KEY: ${{ secrets.GET_SSH_PRIVATE_KEY }}
