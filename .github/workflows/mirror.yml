@@ -27,4 +27,4 @@ jobs:
               with:
                 REMOTE: "git@github.com:vxv32/chocolatine_mirror.git"
                 GIT_SSH_PRIVATE_KEY: ${{ secrets.GET_SSH_PRIVATE_KEY }}
-                GIT_SSH_KNOWN_HOSTS: ${{ vers.GIT_SSH_KNOWN_HOSTS }}
+                GIT_SSH_KNOWN_HOSTS: ${{ vars.GIT_SSH_KNOWN_HOSTS }}
