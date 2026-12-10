@@ -13,9 +13,9 @@ jobs:
 
     mirror:
         needs: [cli, gui]
-        name: mirror
-        runs-on: ubuntu-26.04
         if: github.repository == 'vxv32/chocolatine_source'
+        runs-on: ubuntu-26.04
+
         steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -27,3 +27,4 @@ jobs:
               with:
                 REMOTE: "git@github.com:vxv32/chocolatine_mirror.git"
                 GIT_SSH_PRIVATE_KEY: ${{ secrets.GET_SSH_PRIVATE_KEY }}
+                GIT_SSH_KNOWN_HOSTS: ${{ vers.GIT_SSH_KNOWN_HOSTS }}
