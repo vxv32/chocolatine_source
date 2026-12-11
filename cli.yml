@@ -1,0 +1,35 @@
+name: Test CLI
+
+run-name: on test la partie cli
+
+on:
+    push:
+    workflow_call:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    cli:
+        runs-on: ubuntu-26.04
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                persist-credentials: false
+
+            - name: installation des dépendances
+              run: sudo apt-get install --yes clang clang-tidy libcriterion-dev
+
+            - name: Build
+              working-directory: cli
+              run: make
+
+            - name: Unit tests
+              working-directory: cli
+              run: make tests_run
+
+            - name: Lint
+              working-directory: cli
+              run: make lint
