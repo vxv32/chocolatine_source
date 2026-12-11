@@ -25,6 +25,6 @@ jobs:
             - name: Mirror to chocolatine_mirror
               uses: yesolutions/mirror-action@v0.7.0
               with:
-                REMOTE: "git@github.com:vxv32/chocolatine_mirror.git"
+                REMOTE: ${{ vars.MIRROR_URL }}
                 GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
                 GIT_SSH_KNOWN_HOSTS: ${{ vars.GIT_SSH_KNOWN_HOSTS }}
