@@ -12,6 +12,7 @@ permissions:
 jobs:
   gui:
     runs-on: ubuntu-26.04
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: gui
@@ -20,6 +21,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: cache dl de npm
+        uses: actions/cache@v5
+        with:
+            path: ~/.npm
+            key: npm-${{ runner.os }}-${{ hashFiles('gui/package-lock.json') }}
+            restore-keys: npm-${{ runner.os }}-
 
       - name: Install dependencies
         run: npm ci
