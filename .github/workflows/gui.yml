@@ -1,6 +1,6 @@
 name: GUI
 
-run-name: [CHECK] -- GUI | Install dependencies | Build + Unit tests + Lint
+run-name: CHECK GUI - Install dependencies + Build + Unit tests + Lint
 
 on:
     workflow_call:

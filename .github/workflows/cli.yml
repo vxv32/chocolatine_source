@@ -1,6 +1,6 @@
 name: Test CLI
 
-run-name: [CHECK] -- CLI | Install clang | Build + Unit tests + Lint
+run-name: CHECK CLI - Install clang + Build + Unit tests + Lint
 
 on:
     workflow_call:

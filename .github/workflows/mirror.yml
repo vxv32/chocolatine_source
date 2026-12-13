@@ -1,6 +1,6 @@
 name: repo mirroring
 
-run-name: [MIRRORING] -- FROM chocolatine_source TO chocolatine_mirror
+run-name: MIRRORING - De chocolatine_source à chocolatine_mirror
 
 on: push
 
