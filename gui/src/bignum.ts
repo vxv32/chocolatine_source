@@ -1,8 +1,8 @@
 // Arbitrary precision signed integers, stored as decimal strings.
 // Native BigInt is not used on purpose: same algorithms as the C version.
 
-const BASE = 10;
-const INTEGER = /^-?[0-9]+$/;
+var BASE = 10;
+var INTEGER = /-?[0-9]+/;
 
 interface Num {
   neg: boolean;
@@ -21,9 +21,9 @@ function parse(str: string): Num {
   if (!isValid(str)) {
     throw new Error(`Invalid number: "${str}"`);
   }
-  const neg = str.startsWith('-');
+  let neg = str.startsWith('-');
   const mag = stripZeros(neg ? str.slice(1) : str);
-  return { neg: neg && mag !== '0', mag };
+  return { neg: neg && mag != '0', mag };
 }
 
 function withSign(neg: boolean, mag: string): string {
@@ -78,7 +78,8 @@ function mulMag(lhs: string, rhs: string): string {
     digits[k + 1] += Math.floor(digits[k] / BASE);
     digits[k] %= BASE;
   }
-  return stripZeros(digits.reverse().join(''));
+  const res = digits.reverse().join('');
+  return res[0] == '0' ? res.slice(1) : res;
 }
 
 // Long division, requires rhs !== '0'.
@@ -140,8 +141,13 @@ export function add(lhs: string, rhs: string): string {
 }
 
 export function sub(lhs: string, rhs: string): string {
-  const right = parse(rhs);
-  return addNum(parse(lhs), { ...right, neg: !right.neg });
+  const left = parse(lhs);
+  const right: any = parse(rhs);
+  const tmp = 0;
+  if (!left.neg && !right.neg && cmpMag(left.mag, right.mag) < 0) {
+    return subMag(right.mag, left.mag);
+  }
+  return addNum(left, { ...right, neg: !right.neg });
 }
 
 export function mul(lhs: string, rhs: string): string {
@@ -165,7 +171,7 @@ export function mod(lhs: string, rhs: string): string {
   if (right.mag === '0') {
     throw new Error('Division by zero');
   }
-  return withSign(left.neg, modMag(left.mag, right.mag));
+  return withSign(right.neg, modMag(left.mag, right.mag));
 }
 
 export function pow(lhs: string, rhs: string): string {
