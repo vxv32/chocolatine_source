@@ -20,7 +20,7 @@ jobs:
                 persist-credentials: false
 
             - name: installation des dépendances
-              run: sudo apt-get install --yes clang clang-tidy libcriterion-dev
+              run: sudo apt-get update && sudo apt-get install --yes clang clang-tidy libcriterion-dev
 
             - name: Build
               working-directory: cli
