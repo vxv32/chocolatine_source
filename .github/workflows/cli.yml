@@ -1,9 +1,8 @@
 name: Test CLI
 
-run-name: on test la partie cli
+run-name: [CHECK] -- CLI | Install clang | Build + Unit tests + Lint
 
 on:
-    push:
     workflow_call:
     workflow_dispatch:
 
