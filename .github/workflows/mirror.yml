@@ -1,6 +1,6 @@
 name: repo mirroring
 
-run-name: MIRRORING - De chocolatine_source à chocolatine_mirror
+run-name: MIRRORING - FROM SOURCE TO MIRROR
 
 on: push
 
@@ -15,7 +15,7 @@ jobs:
 
     mirror:
         needs: [cli, gui]
-        if: github.repository == 'vxv32/chocolatine_source'
+        if: github.repository == ${{ vars.SOURCE_REPO }}
         runs-on: ubuntu-26.04
         timeout-minutes: 10
 
