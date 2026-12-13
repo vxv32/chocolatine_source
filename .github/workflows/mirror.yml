@@ -15,7 +15,7 @@ jobs:
 
     mirror:
         needs: [cli, gui]
-        if: github.repository == ${{ vars.SOURCE_REPO }}
+        if: github.repository == 'vxv32/chocolatine_source'
         runs-on: ubuntu-26.04
         timeout-minutes: 10
 
