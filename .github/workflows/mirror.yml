@@ -26,7 +26,7 @@ jobs:
                   fetch-depth: 0
 
             - name: Mirror to chocolatine_mirror
-              uses: yesolutions/mirror-action@v0.7.0
+              uses: yesolutions/mirror-action@master
               with:
                 REMOTE: ${{ vars.MIRROR_URL }}
                 GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
