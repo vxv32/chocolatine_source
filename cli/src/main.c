@@ -4,8 +4,6 @@
 
 #include "bignum.h"
 
-#define EXIT_ERROR 84
-
 /* Joins the arguments with spaces, so both `./calc "1 + 2"` and `./calc 1 + 2` work. */
 static char *join_args(int argc, char **argv)
 {
@@ -38,16 +36,15 @@ int main(int argc, char **argv)
 
     if (argc < 2) {
         printf("Usage: %s <expression>\n", argv[0]);
-        return EXIT_ERROR;
+        return 84;
     }
     expr = join_args(argc, argv);
-    result = bignum_evaluate(expr);
+    result = bignum_eval(expr);
     free(expr);
     if (result == NULL) {
-        (void)fprintf(stderr, "Error: invalid expression or division by zero\n");
-        return EXIT_ERROR;
+        printf("Error: invalid expression or division by zero\n");
+        return 84;
     }
     printf("%s\n", result);
-    free(result);
     return EXIT_SUCCESS;
 }
